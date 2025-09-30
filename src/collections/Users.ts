@@ -5,9 +5,15 @@ export const Users: CollectionConfig = {
   admin: {
     useAsTitle: 'email',
   },
-  auth: true,
+  auth: {
+    tokenExpiration: 7 * 24 * 60 * 60, // 7 days
+    verify: true,
+  },
   fields: [
-    // Email added by default
-    // Add more fields as needed
+    {
+      type: 'text',
+      name: 'name',
+      required: true,
+    },
   ],
 }

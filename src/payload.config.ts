@@ -9,6 +9,7 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import authEndpoints from './endpoints/auth'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -19,9 +20,20 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    components: {
+      afterLogin: [
+        {
+          path: '@/components/admin/SocialLogin',
+        },
+        {
+          path: '@/components/admin/LoginErrorCatcher',
+        },
+      ],
+    },
   },
   collections: [Users, Media],
   editor: lexicalEditor(),
+  endpoints: [...authEndpoints],
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
